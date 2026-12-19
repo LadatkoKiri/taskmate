@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ task.title }} — TaskMate{% endblock %}
+{% block content %}
+<a class="back" href="/">← Назад до списку</a>
+<article class="detail-card">
+    <div class="task-top">
+        <span class="status status-{{ task.status }}">{{ task.get_status_display }}</span>
+        <span class="priority priority-{{ task.priority }}">Пріоритет: {{ task.get_priority_display|lower }}</span>
+    </div>
+    <h1>{{ task.title }}</h1>
+    <p>{{ task.description|default:"Опис не додано."|linebreaksbr }}</p>
+    <p><strong>Термін виконання:</strong> {% if task.due_date %}{{ task.due_date|date:"d.m.Y" }}{% else %}Не встановлено{% endif %}</p>
+    <div class="actions">
+        <a class="button" href="{% url 'task-update' task.pk %}">Редагувати</a>
+        <a class="button button-danger" href="{% url 'task-delete' task.pk %}">Видалити</a>
+    </div>
+</article>
+{% endblock %}

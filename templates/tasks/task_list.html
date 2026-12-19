@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Мої завдання — TaskMate{% endblock %}
+{% block content %}
+<section class="hero">
+    <p class="eyebrow">Твій простір продуктивності</p>
+    <h1>Усі справи під контролем</h1>
+    <p>Плануй навчання, важливі справи та невеликі щоденні цілі.</p>
+    <a class="button" href="{% url 'task-create' %}">+ Додати завдання</a>
+</section>
+<div class="section-heading">
+    <h2>Список завдань</h2>
+    <form method="get" class="filter">
+        <label for="status">Статус:</label>
+        <select name="status" id="status" onchange="this.form.submit()">
+            <option value="">Усі</option>
+            {% for value, label in status_choices %}
+            <option value="{{ value }}" {% if selected_status == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+    </form>
+</div>
+{% if tasks %}
+<div class="task-list">
+    {% for task in tasks %}
+    <article class="task-card">
+        <div class="task-top">
+            <span class="status status-{{ task.status }}">{{ task.get_status_display }}</span>
+            <span class="priority priority-{{ task.priority }}">Пріоритет: {{ task.get_priority_display|lower }}</span>
+        </div>
+        <h3><a href="{% url 'task-detail' task.pk %}">{{ task.title }}</a></h3>
+        <p>{{ task.description|truncatewords:22 }}</p>
+        {% if task.due_date %}<small>Виконати до: {{ task.due_date|date:"d.m.Y" }}</small>{% else %}<small>Термін не встановлено</small>{% endif %}
+    </article>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty">
+    <h3>Поки немає завдань</h3>
+    <p>Додай перше завдання, щоб почати планування.</p>
+    <a class="button" href="{% url 'task-create' %}">Створити завдання</a>
+</div>
+{% endif %}
+{% endblock %}
