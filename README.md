@@ -38,9 +38,18 @@ python manage.py runserver
 ```powershell
 python manage.py test
 ```
-git push -u origin main
-```
 
-Заміни `ТВІЙ_ЛОГІН` на свій GitHub username.
+## Розгортання на Render
+
+Репозиторій містить конфігурацію `render.yaml` для автоматичного створення
+Django-сервісу та PostgreSQL-бази даних.
+
+1. Запуште зміни до GitHub.
+2. У Render Dashboard натисніть **New → Blueprint**.
+3. Підключіть репозиторій `LadatkoKiri/taskmate` і застосуйте Blueprint.
+4. Після завершення збірки відкрийте URL сервісу `taskmate`.
+
+Render автоматично встановлює залежності, збирає статичні файли,
+застосовує міграції та запускає Gunicorn.
 
 > Для production-розгортання потрібно окремо налаштувати секретний ключ, `DEBUG=False`, `ALLOWED_HOSTS`, базу даних та HTTPS.
