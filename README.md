@@ -38,19 +38,6 @@ python manage.py runserver
 ```powershell
 python manage.py test
 ```
-
-## Завантаження на GitHub
-
-1. Створи порожній репозиторій `taskmate` на https://github.com/new.
-2. Не додавай README або .gitignore через сайт.
-3. У PowerShell у папці проєкту виконай:
-
-```powershell
-git init
-git add .
-git commit -m "Initial commit: TaskMate Django project"
-git branch -M main
-git remote add origin https://github.com/ТВІЙ_ЛОГІН/taskmate.git
 git push -u origin main
 ```
 
